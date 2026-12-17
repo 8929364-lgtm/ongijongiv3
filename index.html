@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>옹기종기 - 일정부터 정산까지</title>
+  <meta name="description" content="사람도 정보도 옹기종기. 친구들과 일정 조율부터 차수별 정산까지 한곳에서 해결하세요." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- QR Code Generator CDN (qrcodejs + fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand" onclick="go('home'); return false;">
+      <img src="assets/logo-symbol.png" alt="" onerror="this.style.display='none'" />
+      <span>옹기종기</span>
+    </a>
+    <div class="header-meta">
+      <button id="authHeaderBtn" class="ghost btn-sm" onclick="openAuthModal()">간편 로그인</button>
+      <span id="modeBadge" class="mode-badge">로컬 체험 모드</span>
+    </div>
+  </header>
+
+  <main id="app">
+    <section style="text-align:center; padding:48px 24px;">
+      <p class="muted">옹기종기를 불러오는 중입니다...</p>
+    </section>
+  </main>
+
+  <!-- 간편 로그인 모달 -->
+  <div id="authModal" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 id="authModalTitle" style="margin:0;">간편 로그인</h2>
+        <button class="ghost btn-sm" onclick="closeAuthModal()">닫기</button>
+      </div>
+      <p class="muted" style="margin-bottom:14px;">
+        로그인하면 <strong>내 모임 목록이 계정 기준으로 저장</strong>되어 다른 기기에서도 이전 모임을 다시 보고 진행상황을 이어서 확인할 수 있어요.
+      </p>
+
+      <div id="authLoggedOutBox">
+        <div class="oauth-stack">
+          <button class="oauth-btn kakao" onclick="signInWithProvider('kakao')">카카오로 3초 시작하기</button>
+          <button class="oauth-btn google" onclick="signInWithProvider('google')">Google로 계속하기</button>
+        </div>
+
+        <div class="divider"><span>또는 이메일 간편 로그인</span></div>
+        <label class="field-label" for="authEmailInput">이메일 주소</label>
+        <input id="authEmailInput" type="email" placeholder="example@email.com" />
+        <button class="btn-block" onclick="signInWithMagicLink()">이메일 로그인 링크 받기</button>
+
+        <div class="divider"><span>가입 없이 바로 써보기</span></div>
+        <button class="secondary btn-block" onclick="closeAuthModal()">게스트(비회원)로 계속하기</button>
+      </div>
+
+      <div id="authLoggedInBox" style="display:none;">
+        <div class="profile-summary">
+          <span class="badge badge-mint">로그인됨</span>
+          <p id="authUserEmail" style="margin:8px 0 4px; font-weight:700;"></p>
+          <p class="muted" style="margin:0;">현재 브라우저와 계정의 모임 목록이 자동으로 동기화됩니다.</p>
+        </div>
+        <div class="btn-group" style="margin-top:14px;">
+          <button class="secondary btn-block" onclick="signOutUser()">로그아웃</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 옹기종기 · 일정부터 정산까지 한곳에서</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
